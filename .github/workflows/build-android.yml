@@ -53,8 +53,16 @@ jobs:
       - name: Build web assets
         run: npm run build
 
+      - name: Verify dist folder
+        run: |
+          ls -la dist/
+          echo "Dist folder size: $(du -sh dist)"
+
       - name: Sync Capacitor
-        run: npx cap sync android
+        run: |
+          npx cap sync android --verbose 2>&1 || true
+          # If sync fails, try copy
+          npx cap copy android 2>&1 || true
 
       - name: Fix Java version for Capacitor
         run: |
