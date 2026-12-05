@@ -58,21 +58,26 @@ jobs:
           ls -la dist/
           echo "Dist folder size: $(du -sh dist)"
 
-      - name: Sync Capacitor
-        run: |
-          npx cap sync android --verbose
-
-      - name: Verify Android assets
-        run: |
-          ls -la android/app/src/main/assets/public/
-          echo "Asset files: $(find android/app/src/main/assets/public -type f | wc -l)"
-
       - name: Fix Java version for Capacitor
         run: |
           sed -i 's/sourceCompatibility JavaVersion.VERSION_21/sourceCompatibility JavaVersion.VERSION_17/' android/app/capacitor.build.gradle
           sed -i 's/targetCompatibility JavaVersion.VERSION_21/targetCompatibility JavaVersion.VERSION_17/' android/app/capacitor.build.gradle
           sed -i 's/sourceCompatibility JavaVersion.VERSION_21/sourceCompatibility JavaVersion.VERSION_17/' node_modules/@capacitor/android/capacitor/build.gradle
           sed -i 's/targetCompatibility JavaVersion.VERSION_21/targetCompatibility JavaVersion.VERSION_17/' node_modules/@capacitor/android/capacitor/build.gradle
+
+      - name: Sync Capacitor (copy web assets only, skip Gradle)
+        run: |
+          # Use cap copy instead of cap sync to avoid Gradle/Java version issues
+          npx cap copy android --verbose || true
+          # Fallback: manually copy dist to Android assets
+          mkdir -p android/app/src/main/assets/public
+          cp -r dist/* android/app/src/main/assets/public/
+          echo "Assets copied manually as fallback"
+
+      - name: Verify Android assets
+        run: |
+          ls -la android/app/src/main/assets/public/
+          echo "Asset files: $(find android/app/src/main/assets/public -type f | wc -l)"
 
       - name: Build Debug APK
         run: |
