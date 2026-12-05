@@ -60,9 +60,12 @@ jobs:
 
       - name: Sync Capacitor
         run: |
-          npx cap sync android --verbose 2>&1 || true
-          # If sync fails, try copy
-          npx cap copy android 2>&1 || true
+          npx cap sync android --verbose
+
+      - name: Verify Android assets
+        run: |
+          ls -la android/app/src/main/assets/public/
+          echo "Asset files: $(find android/app/src/main/assets/public -type f | wc -l)"
 
       - name: Fix Java version for Capacitor
         run: |
