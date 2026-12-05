@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">مصروف البيت</string>
+    <string name="title_activity_main">مصروف البيت</string>
+    <string name="package_name">com.masrouf.elbait</string>
+    <string name="custom_url_scheme">com.masrouf.elbait</string>
+</resources>

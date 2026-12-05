@@ -1,0 +1,45 @@
+{
+  "name": "مصروف البيت",
+  "short_name": "مصروف البيت",
+  "description": "تطبيق بسيط لتتبع مصاريف البيت والمبالغ المستلمة",
+  "theme_color": "#0F766E",
+  "background_color": "#F8FAF9",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "تسجيل مصروف",
+      "short_name": "مصروف",
+      "description": "تسجيل مصروف جديد بسرعة",
+      "url": "/?action=expense",
+      "icons": [{ "src": "pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "استلام مصروف",
+      "short_name": "استلام",
+      "description": "إضافة مبلغ مستلم بسرعة",
+      "url": "/?action=income",
+      "icons": [{ "src": "pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}
